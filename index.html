@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phaser Sokoban</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-top: #23404d;
+      --bg-bottom: #10212a;
+      --panel: rgba(8, 16, 22, 0.72);
+      --text: #f1ead9;
+      --accent: #f5b15b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.12), transparent 32%),
+        linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+      color: var(--text);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+
+    .shell {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .hud {
+      position: absolute;
+      top: 18px;
+      z-index: 2;
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+      max-width: min(280px, calc(100vw - 36px));
+    }
+
+    .hud--instructions {
+      left: 18px;
+    }
+
+    .hud--level {
+      right: 18px;
+    }
+
+    .hud p {
+      margin: 0;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    .hud-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(241, 234, 217, 0.7);
+    }
+
+    .hud-value {
+      margin: 0;
+      font-size: clamp(1.2rem, 2vw, 1.8rem);
+      line-height: 1.2;
+    }
+
+    .hud-copy {
+      margin-top: 12px;
+      font-size: 0.98rem;
+    }
+
+    .hud-copy:first-of-type {
+      margin-top: 0;
+    }
+
+    .hud strong {
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .hud {
+        top: auto;
+        max-width: calc(100vw - 24px);
+      }
+
+      .hud--instructions {
+        left: 12px;
+        right: 12px;
+        top: 12px;
+      }
+
+      .hud--level {
+        right: 12px;
+        top: 12px;
+        bottom: 12px;
+      }
+    }
+
+    #game {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hud hud--instructions">
+      <span class="hud-label">Instructions</span>
+      <p class="hud-value" id="level-indicator">Level 1</p>
+      <p class="hud-copy" id="status-indicator">Coins: 0/0 Door: locked Time: 0:00</p>
+      <p class="hud-copy" id="hint-indicator">Use <strong>arrow keys</strong> or <strong>WASD</strong> to move. Leave shadows on switches and plates, collect every coin, then press <strong>R</strong> to reset if needed.</p>
+    </section>
+    <section class="hud hud--level">
+      <span class="hud-label">Controls</span>
+      <p>Use <strong>arrow keys</strong> or <strong>WASD</strong> to move. Hold <strong>Shift</strong> to run. Press <strong>R</strong> to reset.</p>
+    </section>
+    <div id="game"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+  <script type="module" src="./script/game.js"></script>
+</body>
+</html>
